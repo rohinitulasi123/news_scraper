@@ -1,0 +1,30 @@
+import requests
+from bs4 import BeautifulSoup
+url = 'https://www.bbc.com/news'
+try:
+    response = requests.get(url)
+    response.raise_for_status()  # Raise an error for bad responses
+except requests.exceptions.RequestException as e:
+    print("❌ Error fetching the page:", e)
+    exit()
+soup = BeautifulSoup(response.text, 'html.parser')
+headlines = soup.find_all('h3')
+headline_texts = [headline.get_text(strip=True) for headline in headlines if headline.get_text(strip=True)]
+try:
+    with open('headlines.txt', 'w', encoding='utf-8') as file:
+        for text in headline_texts:
+            file.write(text + '\n')
+    print("✅ Headlines saved successfully to headlines.txt")
+except Exception as e:
+    print("❌ Failed to write to file:", e)
+print("❌ Failed to write to file:", e)
+
+
+^O WriteOut   ^X Exit
+
+
+Ctrl + O
+
+
+
+
